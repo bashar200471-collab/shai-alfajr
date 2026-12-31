@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>شاي الفجر</title>
- <link rel="manifest" href="./manifest.json">
 <style>*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#2b1a10;color:#fbeed3;font-family:"Noto Kufi Arabic","Noto Naskh Arabic",system-ui,sans-serif}
 .screen{display:none;position:fixed;inset:0;max-width:520px;margin:auto;flex-direction:column;align-items:center;gap:10px;
@@ -90,6 +89,34 @@ body:not(.d3) .cust>svg{width:36px;height:36px}
 .d3 #customers>div{width:29%;max-width:112px}
 .d3 .cust{font-size:.68rem;padding:3px}
 .d3 .need{margin:1px 0}.d3 .need svg{width:17px;height:17px}.d3 .bar{height:6px}
+
+bdi,header b,#final,#earned,#coins,[data-best]{unicode-bidi:isolate;direction:ltr;display:inline-block}
+#gift[hidden]{display:none}
+header{gap:4px;font-size:.78rem}header button{padding:6px 10px;min-height:40px}
+#items{grid-template-columns:repeat(5,1fr);gap:5px}#items button{font-size:.7rem;min-height:56px}#items svg{width:30px;height:30px}
+.cust.dlv{animation:in .35s,wiggle .35s .35s 4}
+@keyframes wiggle{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.coin{position:fixed;left:0;top:0;width:16px;height:16px;border-radius:50%;background:radial-gradient(#fff0a8,#e0a93f);border:2px solid #a8741d;z-index:20;pointer-events:none}
+body:not(.d3) #game[data-time="0"]{background:#3d1f24}body:not(.d3) #game[data-time="2"]{background:#3a2708}body:not(.d3) #game[data-time="3"]{background:#141526}
+body:not(.d3) #game.fever{background:#8a5310}
+body:not(.d3) #customers{grid-template-columns:repeat(4,1fr);gap:4px}
+body:not(.d3) .cust{border-radius:26px 26px 6px 6px;font-size:.66rem;padding:4px 2px}
+body:not(.d3) .cust>svg{width:28px;height:28px}
+body:not(.d3) .need svg{width:18px;height:18px}
+@media(max-height:700px){body:not(.d3) .cust>svg{display:none}#items button{min-height:48px}#items svg{width:24px;height:24px}}
+
+.staffrow{display:flex;gap:8px;align-items:center}.staffrow button{min-height:34px;padding:2px 10px;font-size:.75rem}
+.traybar{gap:5px}.traybar button{padding:8px 11px}
+#event{font-size:.75rem;font-weight:900;text-align:center;color:#2b1a10;background:#ffd45c;border-radius:10px;padding:3px 10px}#event:empty{display:none}
+.chaiBar{width:64px;font-size:.65rem;font-weight:900;text-align:center;background:#fbeed3;color:#2b1a10;border-radius:8px;padding:2px 4px}
+.chaiBar[hidden]{display:none}.chaiBar i{display:block;height:5px;background:#5f8a3a;border-radius:3px}
+.chaiBar.done{background:#ffd45c}
+body:not(.d3) .chaiBar{align-self:center;margin:2px}
+.d3 .chaiBar{position:absolute;transform:translate(-50%,-100%);pointer-events:none;z-index:1}
+.d3 #customers{z-index:2}.d3 #customers>div{width:calc(33.3% - 6px);max-width:none}
+body[data-event=rain] #stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.35;background:repeating-linear-gradient(105deg,transparent 0 17px,#cfe6ff 17px 18px,transparent 18px 31px);background-size:100% 120px;animation:rain .5s linear infinite}
+@keyframes rain{to{background-position:-32px 120px}}
+body[data-event=blackout]:not(.d3) #game{background:#120c14}
 </style>
 </head>
 <body>
@@ -101,6 +128,9 @@ body:not(.d3) .cust>svg{width:36px;height:36px}
  <symbol id="milk" viewBox="0 0 48 48"><path d="M14 16l5-7V4h10v5l5 7v27H14z" fill="#fffaf0" stroke="#8a6a3a" stroke-width="2"/><path d="M14 23h20v10H14z" fill="#6c94ad"/></symbol>
  <symbol id="kahi" viewBox="0 0 48 48"><path d="M7 13l34-4-2 32-33-3z" fill="#e3a640" stroke="#8c5a1d" stroke-width="2"/><path d="M12 19l24-3M12 26l24-1M13 33l22 1" stroke="#fbe3a1" stroke-width="3"/></symbol>
  <symbol id="kaak" viewBox="0 0 48 48"><circle cx="24" cy="24" r="14" fill="none" stroke="#c98532" stroke-width="11"/><path d="M14 18h1M24 11h1M35 21h1M31 35h1M15 32h1" stroke="#fff3d0" stroke-width="3" stroke-linecap="round"/></symbol>
+ <symbol id="hail" viewBox="0 0 48 48"><ellipse cx="17" cy="28" rx="8" ry="15" fill="#8fae5a" transform="rotate(-30 17 28)"/><ellipse cx="32" cy="22" rx="8" ry="15" fill="#6f9240" transform="rotate(30 32 22)"/></symbol>
+ <symbol id="noomi" viewBox="0 0 48 48"><circle cx="24" cy="25" r="16" fill="#8a6a3f"/><path d="M24 9v-5M15 17q9 10 0 18M33 17q-9 10 0 18" stroke="#d9bd83" stroke-width="3" fill="none"/></symbol>
+ <symbol id="geimar" viewBox="0 0 48 48"><ellipse cx="24" cy="33" rx="20" ry="9" fill="#6c94ad"/><path d="M8 30q3-18 16-16t16 16q-16 9-32 0z" fill="#fffdf4" stroke="#d8c9a5" stroke-width="2"/></symbol>
 </svg>
 
 <section id="home" class="screen active">
@@ -109,26 +139,30 @@ body:not(.d3) .cust>svg{width:36px;height:36px}
  <p>جهّز الطلب قبل ما يزعل الزبون</p>
  <p class="best">أعلى نتيجة: <b data-best>0</b></p>
  <button class="main" data-start>ابدأ اللعب</button>
- <button class="alt" id="openShop">المتجر</button>
+ <button class="main" id="openShop">🛒 المتجر</button>
+ <button class="alt" id="gift">🎁 هدية اليوم <bdi dir="ltr">+50</bdi></button>
  <button class="alt" id="mute"></button>
 </section>
 
 <section id="game" class="screen">
- <header><span id="hearts"></span><span>المستوى <b id="level">1</b></span><span>النقاط <b id="score">0</b></span><button id="pause" aria-label="إيقاف مؤقت">❚❚</button></header>
+ <header><span id="hearts"></span><span>المستوى <b id="level">1</b></span><span>النقاط <b id="score">0</b></span><span id="coinHud">🪙 <b>0</b></span><button id="mute2" aria-label="الصوت">🔊</button><button id="pause" aria-label="إيقاف مؤقت">❚❚</button></header>
  <div id="fever"></div>
- <div id="stage"><div id="customers"></div></div>
- <div id="staff"></div>
+ <div id="event" aria-live="assertive"></div>
+ <div id="stage">
+  <div id="chai0" class="chaiBar" hidden><span></span><i></i></div><div id="chai1" class="chaiBar" hidden><span></span><i></i></div><div id="customers"></div></div>
+ <div class="staffrow"><span id="staff"></span><button class="alt" id="chaiBtn" hidden></button></div>
  <div id="msg" aria-live="polite"></div>
  <div class="traybar">
   <button class="alt" id="clear">إفراغ</button>
   <div id="tray"></div>
+  <button class="alt" id="undo" aria-label="إلغاء آخر مكون">↩</button>
   <button class="main" id="serve">تسليم</button>
  </div>
  <div id="items"></div>
  <div id="tutorial" class="cover" hidden><h2>كيف تلعب؟</h2>
   <p>١. شوف طلب الزبون ورموزه</p><p>٢. اضغط المكونات نفسها</p><p>٣. اضغط «تسليم» والكرسون يوصله</p><p>🛵 الدلفري ربحه أعلى</p><p>غلطت؟ اضغط «إفراغ»</p>
   <button class="main" id="gotIt">فهمت، ابدأ</button></div>
- <div id="paused" class="cover" hidden><h2>استراحة</h2><button class="main" id="resume">أكمل اللعب</button><button class="alt" id="quit">الرئيسية</button></div>
+ <div id="paused" class="cover" hidden><h2>استراحة</h2><button class="main" id="resume">أكمل اللعب</button><button class="alt" id="pauseShop">🛒 المتجر</button><button class="alt" id="quit">الرئيسية</button></div>
 </section>
 
 <section id="over" class="screen">
@@ -140,7 +174,7 @@ body:not(.d3) .cust>svg{width:36px;height:36px}
 </section>
 <section id="shop" class="screen">
  <h2>المتجر</h2><p>رصيدك: <b id="coins">0</b> دينار</p>
- <div id="tabs"><button>التطويرات</button><button>الأثاث والطاولات</button><button>الثيمات</button></div>
+ <div id="tabs"><button>التطويرات</button><button>الديكور والأثاث</button><button>الثيمات</button><button>الچايچي</button></div>
  <div id="goods"></div>
  <button class="main" id="back">رجوع</button>
 </section>
@@ -148,7 +182,7 @@ body:not(.d3) .cust>svg{width:36px;height:36px}
 <script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"><\/script>')</script>
 <script>'use strict';
 window.Cafe = (() => {
-  const off = {reset(){},tray(){},shake(){},fever(){},theme(){},decor(){},driver(){},frame(){}};
+  const off = {onCat:null,reset(){},tray(){},shake(){},fever(){},theme(){},decor(){},driver(){},frame(){}};
   if (!window.THREE) return off;
   const T = THREE, stage = document.getElementById('stage');
   let R;
@@ -213,6 +247,26 @@ window.Cafe = (() => {
   mesh(box(.9,.8,.7),'#2f5d62',2.8,.4,1.2); mesh(box(1,.1,.8),'#fbeed3',2.8,.85,1.2);
   mesh(box(.45,.35,.35),'#c4402f',2.8,1.08,1.2);
 
+  const emitter = (x,y,z) => { const g = group(x,y,z); return {g, hot:true, steam:[0,1,2].map(() => mesh(ball(.07),new T.MeshBasicMaterial({color:'#fff',transparent:true,opacity:.4,depthWrite:false}),0,0,0,g))}; };
+  const samovar = emitter(-1.45,1.45,1.3); const copper = own('#b5623a');
+  mesh(cyl(.24,.28,.5),copper,0,-.2,0,samovar.g); mesh(ball(.15),copper,0,.12,0,samovar.g); mesh(box(.3,.06,.06),'#d9a441',.3,-.25,.05,samovar.g);
+  const cat = group(3,0,-2.35);
+  const catHit = mesh(ball(.65),new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}),0,.25,0,cat); catHit.castShadow = false;
+  let jump = 0, api;
+  const ray = new T.Raycaster(), tap = new T.Vector2();
+  R.domElement.addEventListener('pointerdown', e => {
+    if (!cat.visible) return;
+    const r = R.domElement.getBoundingClientRect();
+    tap.set((e.clientX-r.left)/r.width*2-1, 1-(e.clientY-r.top)/r.height*2);
+    ray.setFromCamera(tap,cam);
+    if (ray.intersectObject(catHit).length){ jump = .8; api.onCat?.(); }
+  });
+  const candles = group();
+  SEATS.forEach(([x,z]) => { mesh(cyl(.05,.05,.2),'#fbeed3',x+.25,.9,z,candles); mesh(ball(.07),new T.MeshBasicMaterial({color:'#ffb52e'}),x+.25,1.07,z,candles); });
+  mesh(ball(.3),'#d98a3a',0,.2,0,cat).scale.set(1.3,.7,1); mesh(ball(.19),'#e39b4c',.36,.25,.1,cat);
+  [-.09,.09].forEach(x => mesh(cyl(0,.07,.12,4),'#d98a3a',.36+x,.45,.1,cat)); mesh(ring(.24,.05),'#c97a2c',-.2,.08,.12,cat).rotation.x = Math.PI/2;
+  const cupSteam = SEATS.map(([x,z]) => emitter(x,1.05,z+.1));
+
   // صينية: تُبنى مرة واحدة ثم تظهر أجزاؤها وتختفي
   const glass = new T.MeshLambertMaterial({color:'#dff1f5',transparent:true,opacity:.45});
   function makeTray(parent,x,y,z){
@@ -222,7 +276,8 @@ window.Cafe = (() => {
       cup: mesh(cyl(.17,.13,.38,10),glass,0,.22,0,g), liq: mesh(cyl(.13,.11,.26,10),liquid,0,.17,0,g),
       tea: mesh(cyl(.02,.14,.18,6),'#5f7d3a',0,.11,0,g), coffee: mesh(ball(.11),'#5a3218',0,.12,.05,g),
       milk: mesh(cyl(.08,.1,.3),'#fffaf0',-.18,.17,0,g), sugar: mesh(box(.14,.14,.14),'#ffffff',-.4,.1,.08,g),
-      kahi: mesh(box(.34,.12,.34),'#e3a640',.4,.08,0,g), kaak: mesh(ring(.11,.05),'#c98532',-.5,.08,-.15,g)
+      kahi: mesh(box(.34,.12,.34),'#e3a640',.4,.08,0,g), kaak: mesh(ring(.11,.05),'#c98532',-.5,.08,-.15,g),
+      hail: mesh(ball(.06),'#6f9240',.22,.09,.18,g), noomi: mesh(ball(.1),'#8a6a3f',.05,.13,-.1,g), geimar: mesh(cyl(.15,.18,.09),'#fffdf4',.52,.09,.1,g)
     };
     p.kaak.rotation.x = Math.PI/2;
     const steam = [0,1,2].map(() => mesh(ball(.05),new T.MeshBasicMaterial({color:'#fff',transparent:true,opacity:.4,depthWrite:false}),0,.5,0,g));
@@ -230,10 +285,10 @@ window.Cafe = (() => {
     return {g, steam, hot:false, set(items){
       const has = k => items.includes(k), cup = has('cup');
       for (const k in p) p[k].visible = has(k);
-      p.liq.visible = cup && (has('tea')||has('coffee')||has('milk'));
-      liquid.color.set(has('tea') ? (has('milk')?'#c98a55':'#a3321a') : has('coffee') ? (has('milk')?'#b08158':'#3b1f0e') : '#fff6e0');
-      if (cup) p.tea.visible = p.coffee.visible = p.milk.visible = false;
-      this.hot = cup && (has('tea')||has('coffee'));
+      p.liq.visible = cup && (has('tea')||has('coffee')||has('noomi')||has('milk'));
+      liquid.color.set(has('tea') ? (has('milk')?'#c98a55':'#a3321a') : has('coffee') ? (has('milk')?'#b08158':'#3b1f0e') : has('noomi') ? '#b5651d' : '#fff6e0');
+      if (cup) p.tea.visible = p.coffee.visible = p.milk.visible = p.noomi.visible = p.hail.visible = false;
+      this.hot = cup && (has('tea')||has('coffee')||has('noomi'));
     }};
   }
   const counterTray = makeTray(scene,-.3,1.03,1.45);
@@ -249,14 +304,17 @@ window.Cafe = (() => {
     if (vip){ mesh(cyl(.23,.19,.18,6),'#ffd45c',0,1.75,0,g); mesh(ring(.27,.05),'#ffd45c',0,.98,0,g).rotation.x = Math.PI/2; }
     return g;
   }
+  const CHAI = [[-2.45,.7],[2.1,.7]];
+  const chais = CHAI.map(([x,z]) => { const g = person('#e8e0d0',false,false); g.position.set(x,0,z); mesh(box(.4,.45,.06),'#35507a',0,.68,.31,g); return g; });
   const HOME = [[-1.3,.6],[.7,.6]];
-  const waiters = HOME.map(([x,z]) => { const g = person('#2b1a10',false,true); g.position.set(x,0,z); const tray = makeTray(g,0,.9,.5); tray.g.scale.setScalar(.65); return {g,tray}; });
+  const waiters = HOME.map(([x,z]) => { const g = person('#2b1a10',false,true); g.position.set(x,0,z); const trays = [0,1].map(i => { const t = makeTray(g,0,.9+i*.4,.5); t.g.scale.setScalar(.6); return t; }); return {g,trays}; });
+  const waiting = [0,1,2].map(i => { const t = makeTray(scene,.55+i*.5,1.03,1.15); t.g.scale.setScalar(.36); return t; });
   const bike = group(); bike.visible = false;
   [-.4,.4].forEach(x => mesh(ring(.2,.08),'#222222',x,.28,0,bike));
   mesh(box(.8,.25,.3),'#c4402f',0,.5,0,bike); mesh(box(.4,.4,.4),'#d9a441',-.4,.85,0,bike);
   const rider = person('#35507a'); bike.add(rider); rider.scale.setScalar(.75); rider.position.set(.1,.3,0);
   const bikeTray = makeTray(bike,-.4,1.07,0); bikeTray.g.scale.setScalar(.45);
-  let drive = 0, actors = new Map(), sparks = [], quake = 0, time = 0, W = 0, H = 0;
+  let chaiCount = 0, drive = 0, actors = new Map(), sparks = [], quake = 0, time = 0, W = 0, H = 0;
   const sparkMat = new T.MeshBasicMaterial({color:'#ffd45c'});
   function sparkle(x,y,z){
     for (let i=0;i<10;i++) sparks.push({m:mesh(ball(.05),sparkMat,x,y,z), life:.7, v:new T.Vector3(Math.random()*2-1,Math.random()*3,Math.random()*2-1)});
@@ -267,7 +325,10 @@ window.Cafe = (() => {
     const k = Math.min(1,step/d); g.position.x += dx*k; g.position.z += dz*k; return false;
   };
   const puff = t => t.steam.forEach((m,i) => { const k = (time*.6+i/3)%1; m.visible = t.hot; m.position.set(Math.sin(k*6)*.05,.45+k*.6,0); m.scale.setScalar((.5+k)*(1-k*.5)); });
-  const v = new T.Vector3();
+  const v = new T.Vector3(), C = x => new T.Color(x);
+  const MOODS = [['#ffd0d8','#ff9f9a','#4a2430',1.4,.6,1.6],['#fff0d0','#ffd9a0','#3a2214',1.8,.8,1.7],['#ffe0a0','#ffb347','#3d2708',2,.9,1.6],
+    ['#8d94c8','#7f86c0','#10111f',.7,2,1],['#ffb060','#ffc040','#5a2a08',2.2,1.8,1.8],
+    ['#c9c3c0','#d8b890','#2c2a2e',1,1.3,1.4],['#6a4a50','#ff9a40','#0b0708',.25,2.4,.6]].map(m => [C(m[0]),C(m[1]),C(m[2]),m[3],m[4],m[5]]);
 
   function frame(dt,S,trip){
     const w = stage.clientWidth, h = stage.clientHeight;
@@ -281,7 +342,9 @@ window.Cafe = (() => {
     const list = S ? S.list : [];
     list.forEach((c,i) => {
       if (!c || actors.has(c)) return;
-      const g = person(c.vip?'#4a2a6a':pick(['#2f5d62','#8c2f27','#38572c','#c77d2e','#35507a']), c.vip);
+      const g = person(c.vip?'#e0a93f':pick(['#2f5d62','#8c2f27','#38572c','#c77d2e','#35507a']), c.vip);
+      if (c.type==='shayeb'){ mesh(ball(.17),'#eeeeee',0,1.12,.2,g); mesh(cyl(.2,.3,.18),'#eeeeee',0,1.6,0,g); }
+      if (c.type==='rush') mesh(box(.32,.26,.12),'#222222',.4,.55,.1,g);
       g.position.set(-3.5,0,-2.3);
       const cup = mesh(cyl(.1,.08,.22),'#a3321a',SEATS[i][0],.91,SEATS[i][1]+.1); cup.visible = false;
       actors.set(c,{g,cup,i});
@@ -301,15 +364,14 @@ window.Cafe = (() => {
     waiters.forEach((wt,n) => {
       const job = S?.waiters[n]; wt.g.visible = !!job;
       if (!job) return;
-      const seat = job.c ? list.indexOf(job.c) : -1;
-      if (seat>=0) wt.seat = seat;
-      const [hx,hz] = HOME[n];
-      let k = 0;
-      if (job.c) k = job.t<trip ? job.t/trip : Math.max(0,2-job.t/trip);
-      const [sx,sz] = SEATS[wt.seat||0];
-      wt.g.position.set(hx+(sx+.65-hx)*k, job.c ? Math.abs(Math.sin(time*12))*.08 : 0, hz+(sz+.2-hz)*k);
-      wt.tray.g.visible = !!job.c && job.t<trip;
-      if (wt.tray.g.visible){ wt.tray.set(job.c.items); puff(wt.tray); }
+      const stops = [HOME[n], ...job.jobs.map(c => [SEATS[c.seat][0]+.65, SEATS[c.seat][1]+.2]), HOME[n]];
+      const u = Math.max(0, Math.min(stops.length-1.001, job.t/trip)), leg = Math.floor(u), f = u-leg;
+      const a = stops[leg], b = stops[leg+1] || a;
+      wt.g.position.set(a[0]+(b[0]-a[0])*f, job.jobs.length && job.t>0 ? Math.abs(Math.sin(time*12))*.08 : 0, a[1]+(b[1]-a[1])*f);
+      wt.trays.forEach((t,i) => {
+        const c = job.jobs[i]; t.g.visible = !!c && c.state!=='eat' && job.t<trip*(i+1);
+        if (t.g.visible){ t.set(c.items); puff(t); }
+      });
     });
     bike.visible = drive>0;
     if (drive>0){
@@ -322,45 +384,71 @@ window.Cafe = (() => {
       scene.remove(s.m); return false;
     });
     puff(counterTray);
-    const floor = {};
-    const bubble = (c,x,y,z,col) => {
-      v.set(x,y,z).project(cam);
-      const bh = c.box.offsetHeight, bw = c.box.offsetWidth;
-      let top = Math.max((1-v.y)/2*H, bh+2);
-      if (col in floor) top = Math.min(H, Math.max(top, floor[col]+bh+2));
-      floor[col] = top;
-      c.box.style.left = Math.min(W-bw/2, Math.max(bw/2,(v.x+1)/2*W))+'px';
-      c.box.style.top = top+'px';
+    waiting.forEach((t,i) => { const c = S?.queue[i]; t.g.visible = !!c; if (c){ t.set(c.items); puff(t); } });
+    if (samovar.g.visible) puff(samovar);
+    cupSteam.forEach((e,i) => { e.g.visible = list[i]?.state==='eat'; if (e.g.visible) puff(e); });
+    // إضاءة اليوم: فجر، صباح، عصر، مساء
+    const m = MOODS[S?.event?.type==='blackout' ? 6 : S?.fever>0 ? 4 : S?.event?.type==='rain' ? 5 : Math.min(3, Math.floor((S?S.done:0)/5))], k = Math.min(1,dt*1.5);
+    hemi.color.lerp(m[0],k); sun.color.lerp(m[1],k); scene.background.lerp(m[2],k);
+    sun.intensity += (m[3]-sun.intensity)*k; glow.intensity += (m[4]-glow.intensity)*k; hemi.intensity += (m[5]-hemi.intensity)*k;
+    candles.visible = S?.event?.type==='blackout';
+    jump = Math.max(0,jump-dt);
+    cat.position.y = Math.abs(Math.sin(jump*8))*jump*.7;
+    cat.scale.set(1+Math.sin(jump*12)*jump*.3, 1+Math.sin(time*2)*.03, 1);
+    chais.forEach((g,i) => {
+      g.visible = i < (chaiCount||0);
+      const busy = S?.chai[i].c;
+      g.position.y = busy ? Math.abs(Math.sin(time*9))*.08 : 0; g.rotation.y = busy ? Math.sin(time*7)*.35 : 0;
+      v.set(CHAI[i][0],1.85,CHAI[i][1]).project(cam);
+      const bar = document.getElementById('chai'+i);
+      bar.style.left = Math.min(W-34, Math.max(34,(v.x+1)/2*W))+'px'; bar.style.top = (1-v.y)/2*H+'px';
+    });
+    // ثلاثة أعمدة ثابتة: لا تداخل أفقي، والصف الخلفي يبقى دائماً فوق الأمامي
+    const COL = [0,2,1];
+    const put = (box,col,bottom) => {
+      const h = box.offsetHeight, top = Math.max(bottom,h+2);
+      box.style.left = (col*2+1)*W/6+'px'; box.style.top = top+'px';
+      return top-h-3;
     };
-    [3,4,5,0,1,2].forEach(i => { const c = list[i]; if (c) bubble(c,SEATS[i][0],1.8,SEATS[i][1]-.6,SEATS[i][0]); });
-    if (S?.dlv) bubble(S.dlv,2.8,.9,1.6,'d');
+    const y = (x,z) => { v.set(x,1.8,z-.6).project(cam); return (1-v.y)/2*H; };
+    const limit = [H,H,H];
+    if (S?.dlv) limit[2] = put(S.dlv.box,2,H);
+    [0,1,2,3,4,5].forEach(i => {
+      const c = list[i]; if (!c) return;
+      const col = COL[i%3];
+      limit[col] = put(c.box, col, Math.min(limit[col], y(...SEATS[i])));
+    });
     R.render(scene,cam);
   }
   function decor(d){
+    chaiCount = d.chai;
     tables.forEach((t,i) => { t.g.visible = i < 2+d.tables; t.rim.visible = !!d.luxury; });
     wood.color.set(d.luxury?'#3d1c0c':'#6b4023'); seatMat.color.set(d.luxury?'#6b1f4a':'#a5462f');
-    rug.visible = !!d.rug; plants.visible = !!d.plants; extra.visible = !!d.lamps;
+    samovar.g.visible = !!d.samovar; cat.visible = !!d.cat; rug.visible = !!d.rug; plants.visible = !!d.plants; extra.visible = !!d.lamps;
   }
   function reset(){ actors.forEach(a => scene.remove(a.g,a.cup)); actors.clear(); counterTray.set([]); drive = 0; quake = 0; }
-  return {
-    reset, decor, frame,
+  return api = {
+    onCat:null, reset, decor, frame,
     tray: items => counterTray.set(items),
     driver: items => { bikeTray.set(items); drive = 2.4; },
     shake: () => quake = .4,
-    fever: on => { hemi.color.set(on?'#ffb060':'#fff0d0'); glow.intensity = on?1.8:.8; },
+    fever(){},
     theme: id => { front.color.set({gold:'#a67c1e',heritage:'#1f5a60'}[id] || '#6b4023'); glass.color.set(id==='gold'?'#ffd45c':'#dff1f5'); }
   };
 })();
 </script>
 <script>'use strict';
 const $ = s => document.querySelector(s);
-const NAMES = {cup:'استكان',tea:'شاي',sugar:'سكر',coffee:'قهوة',milk:'حليب',kahi:'كاهي',kaak:'كعك'};
-const UNLOCK = {milk:2,kahi:3,kaak:3};
+const NAMES = {cup:'استكان',tea:'شاي',sugar:'سكر',coffee:'قهوة',milk:'حليب',hail:'هيل',noomi:'نومي',geimar:'گيمر',kahi:'كاهي',kaak:'كعك'};
+const UNLOCK = {milk:2,kahi:3,kaak:3,hail:4,noomi:4,geimar:4};
 const DRINKS = [
   {name:'شاي', items:['cup','tea','sugar'], level:1},
   {name:'قهوة', items:['cup','coffee'], level:1},
   {name:'شاي حليب', items:['cup','tea','sugar','milk'], level:2},
-  {name:'قهوة حليب', items:['cup','coffee','milk'], level:2}
+  {name:'قهوة حليب', items:['cup','coffee','milk'], level:2},
+  {name:'شاي بالهيل', items:['cup','tea','sugar','hail'], level:4, rich:1.6},
+  {name:'نومي بصرة', items:['cup','noomi','sugar'], level:4, rich:1.6},
+  {name:'كاهي وگيمر', items:['kahi','geimar'], level:4, rich:1.9}
 ];
 const icon = id => id==='cup' ? '<span class="hot"><svg><use href="#cup"/></svg></span>' : `<svg><use href="#${id}"/></svg>`;
 const rand = a => a[Math.floor(Math.random()*a.length)];
@@ -370,7 +458,7 @@ const save = (k,v) => { try { localStorage.setItem(k,v); } catch {} };
 let best = +load('sf_best',0), muted = load('sf_mute','0')==='1', audio;
 let S = null, last = 0;
 
-const data = {coins:0, patience:0, tip:0, owned:['classic'], theme:'classic', seen:false, wspeed:0, waiter2:0, dlv:0, tables:0, luxury:0, rug:0, plants:0, lamps:0};
+const data = {coins:0, patience:0, tip:0, owned:['classic'], theme:'classic', seen:false, wspeed:0, waiter2:0, dlv:0, tables:0, luxury:0, rug:0, plants:0, lamps:0, carry:0, samovar:0, cat:0, daily:'', chai:0, chaiSpeed:0, smart:0, prio:0, chaiOn:1};
 try { Object.assign(data, JSON.parse(load('sf_data','{}'))); } catch {}
 const keep = () => save('sf_data', JSON.stringify(data));
 const COSTS = [40,80,150,250,400];
@@ -389,18 +477,27 @@ function shop(){
   const buy = (cost, apply) => { if (data.coins < cost) return; data.coins -= cost; apply(); keep(); Cafe.decor(data); beep([523,784]); shop(); };
   const up = (k,title,costs) => {
     const n = data[k], max = costs.length, c = costs[n];
-    row(`${title}<br><small>${n}/${max}</small>`, n<max ? `${c} دينار` : 'تم الشراء', n>=max || data.coins<c, () => buy(c, () => data[k]++));
+    row(`${title}<br><small>${num(n+'/'+max)}</small>`, n<max ? `${c} دينار` : 'تم الشراء', n>=max || data.coins<c, () => buy(c, () => data[k]++));
   };
   if (tab===0){
     up('patience','صبر الزبائن (+ثانيتين)',COSTS);
     up('tip','الإكرامية (+25%)',COSTS);
     up('wspeed','سرعة الكرسون',COSTS);
     up('waiter2','كرسون ثاني',[250]);
+    up('carry','حمل طلبين معاً',[200]);
     up('dlv','الدلفري: فتح من البداية وربح أعلى',[120,220,350]);
   } else if (tab===1){
     up('tables','طاولة إضافية',[100,180,280,400]);
     up('luxury','ميوزه وكراسي فخمة (صبر وإكرامية)',[350]);
-    up('rug','سجاد تراثي',[80]); up('plants','نباتات',[90]); up('lamps','فوانيس إضافية',[110]);
+    up('rug','سجاد تراثي',[80]); up('plants','نباتات',[90]); up('lamps','فوانيس تراثية',[110]); up('samovar','سماور نحاسي',[140]); up('cat','قطة المقهى',[160]);
+  } else if (tab===3){
+    if (!data.chai) row('توظيف الچايچي', '150 دينار', data.coins<150, () => buy(150, () => data.chai = 1));
+    else {
+      up('chaiSpeed','سرعة التحضير',COSTS);
+      up('smart','الأولوية الذكية',[200]);
+      if (data.smart) row('تركيز الچايچي', ['الأكثر استعجالاً','الطاولات','الدلفري'][data.prio], false, () => { data.prio = (data.prio+1)%3; keep(); shop(); });
+      row('چايچي ثاني', data.chai>1 ? 'تم التوظيف' : '600 دينار', data.chai>1 || data.coins<600, () => buy(600, () => data.chai = 2));
+    }
   } else Object.entries(THEMES).forEach(([id,[title,cost]]) => {
     const has = data.owned.includes(id), on = data.theme===id;
     row(title, on ? 'مستخدم' : has ? 'استخدم' : `${cost} دينار`, on || (!has && data.coins<cost), () => {
@@ -413,7 +510,7 @@ const theme = () => { document.body.dataset.theme = data.theme; Cafe.theme(data.
 
 function fly(text, delay=0){
   setTimeout(() => {
-    const e = document.createElement('div'); e.className = 'fly'; e.textContent = text;
+    const e = document.createElement('div'); e.className = 'fly'; e.innerHTML = text;
     $('#game').append(e); setTimeout(() => e.remove(), 900);
   }, delay);
 }
@@ -436,52 +533,103 @@ function beep(freqs, type='sine', len=.1){
     });
   } catch {}
 }
+const num = x => `<bdi dir="ltr">${x}</bdi>`;
+let sayTimer;
+function say(html, ms=1000){
+  clearTimeout(sayTimer); $('#msg').innerHTML = html;
+  sayTimer = setTimeout(() => $('#msg').innerHTML = '', ms);
+}
+const sfx = {
+  bell(){ beep([1568,1976,1568,1976],'triangle',.13); },
+  door(){ beep([988,784],'sine',.14); },
+  coin(){ beep([1319,1760],'square',.07); },
+  pour(){
+    if (muted) return;
+    try {
+      audio ||= new (window.AudioContext || window.webkitAudioContext)(); audio.resume();
+      const n = audio.sampleRate*.35|0, b = audio.createBuffer(1,n,audio.sampleRate), d = b.getChannelData(0);
+      for (let i=0;i<n;i++) d[i] = (Math.random()*2-1) * Math.sin(Math.PI*i/n);
+      const s = audio.createBufferSource(), f = audio.createBiquadFilter(), g = audio.createGain();
+      s.buffer = b; f.type = 'bandpass'; g.gain.value = .25;
+      f.frequency.setValueAtTime(700,audio.currentTime); f.frequency.linearRampToValueAtTime(1800,audio.currentTime+.35);
+      s.connect(f).connect(g).connect(audio.destination); s.start();
+    } catch {}
+  }
+};
+function flyCoins(box){
+  const to = $('#coinHud').getBoundingClientRect(), from = box.getBoundingClientRect();
+  if (!to.width || !from.width) return;
+  for (let i=0;i<5;i++){
+    const e = document.createElement('i'); e.className = 'coin'; document.body.append(e);
+    const a = e.animate([
+      {transform:`translate(${from.x+from.width/2+i*8-16}px,${from.y+20}px)`},
+      {transform:`translate(${to.x+to.width/2}px,${to.y}px) scale(.6)`}
+    ], {duration:650, delay:i*70, easing:'ease-in', fill:'both'});
+    a.onfinish = () => e.remove();
+  }
+}
 const buzz = () => navigator.vibrate?.(60);
 
 function show(id){
   document.querySelectorAll('.screen').forEach(e => e.classList.toggle('active', e.id===id));
   document.querySelectorAll('[data-best]').forEach(e => e.textContent = best);
 }
-function muteLabel(){ $('#mute').textContent = muted ? 'تشغيل الصوت' : 'كتم الصوت'; }
-const level = () => Math.min(3, 1 + Math.floor(S.done/5));
+function muteLabel(){ $('#mute').textContent = muted ? '🔇 تشغيل الصوت' : '🔊 كتم الصوت'; $('#mute2').textContent = muted ? '🔇' : '🔊'; }
+const toggleMute = () => { muted = !muted; save('sf_mute', muted?'1':'0'); muteLabel(); beep([600]); };
+const today = () => new Date().toDateString();
+const gift = () => $('#gift').hidden = data.daily===today();
+let from = 'home';
+function openShop(src){ from = src; shop(); show('shop'); }
+function closeShop(){
+  show(from);
+  if (from!=='game' || !S) return;
+  while (S.waiters.length < 1+data.waiter2) S.waiters.push({jobs:[],t:0});
+  hud(); last = performance.now();
+}
+const level = () => Math.min(4, 1 + Math.floor(S.done/5));
 const tier = () => Math.floor(S.done/5);
 
 function start(){
-  S = {score:0, hearts:3, done:0, combo:0, wait:.3, list:[null,null,null,null,null,null], dlv:null, dwait:6, waiters:Array.from({length:1+data.waiter2},() => ({c:null,t:0})), tray:new Set(), paused:false, streak:0, fever:0, earned:0};
+  S = {score:0, hearts:3, done:0, combo:0, wait:.3, list:[null,null,null,null,null,null], dlv:null, dwait:6, waiters:Array.from({length:1+data.waiter2},() => ({jobs:[],t:0})), queue:[], chai:[{c:null,t:0,say:0},{c:null,t:0,say:0}], event:null, ewait:12, cat:0, tray:new Set(), paused:false, streak:0, fever:0, earned:0};
   setFever(0); $('#game').classList.remove('shake');
   $('#customers').innerHTML = '';
   for (let i=0;i<7;i++) $('#customers').append(document.createElement('div'));
   $('#paused').hidden = true; $('#msg').textContent = '';
-  show('game'); Cafe.reset(); hud(); drawTray(); beep([440,660]);
+  show('game'); setEvent(null); $('#chai0').hidden = $('#chai1').hidden = true; Cafe.reset(); hud(); drawTray(); beep([440,660]);
   last = performance.now();
   if (!data.seen){ S.paused = true; $('#tutorial').hidden = false; }
 }
 
 function hud(){
   $('#hearts').textContent = '♥'.repeat(S.hearts) + '♡'.repeat(3-S.hearts);
-  $('#score').textContent = S.score;
-  $('#level').textContent = level();
+  $('#score').textContent = S.score; $('#coinHud b').textContent = data.coins;
+  $('#chaiBtn').hidden = !data.chai; $('#chaiBtn').textContent = data.chaiOn ? '🫖 الچايچي: يعمل' : '🫖 الچايچي: متوقف';
+  $('#level').textContent = level(); $('#game').dataset.time = level()-1;
   document.querySelectorAll('#items button').forEach(b => b.disabled = (UNLOCK[b.dataset.id]||1) > level());
 }
 
-function face(){
+function face(type){
   const skin = rand(['#f1c9a0','#d9a374','#b97f52']), hat = rand(['#8c2f27','#2f5d62','#6b4a86','#38572c']);
-  return `<svg viewBox="0 0 48 48"><circle cx="24" cy="27" r="17" fill="${skin}"/><path d="M7 23C8 1 40 1 41 23z" fill="${hat}"/><circle cx="18" cy="29" r="2"/><circle cx="30" cy="29" r="2"/><path d="M18 36q6 4 12 0" stroke="#3a2416" stroke-width="2" fill="none"/></svg>`;
+  return `<svg viewBox="0 0 48 48"><circle cx="24" cy="27" r="17" fill="${skin}"/><path d="M7 23C8 1 40 1 41 23z" fill="${hat}"/><circle cx="18" cy="29" r="2"/><circle cx="30" cy="29" r="2"/><path d="M18 36q6 4 12 0" stroke="#3a2416" stroke-width="2" fill="none"/>${type==='shayeb'?'<path d="M11 33q13 24 26 0q-13 9-26 0" fill="#eee"/>':''}</svg>`;
 }
 
 const seats = () => 2 + data.tables;
 const trip = () => 1.7 / (1 + data.wspeed*.2);
 function order(box, tag, extra){
-  const d = rand(DRINKS.filter(x => x.level <= level()));
-  const items = [...d.items]; let name = d.name;
-  if (level()===3 && Math.random()<.45){ const side = rand(['kahi','kaak']); items.push(side); name += ' و' + NAMES[side]; }
-  const vip = tag==='' && S.done>=3 && Math.random()<.15;
-  const max = (Math.max(9, 22 - tier()*2) + items.length) * (vip ? .65 : 1) + data.patience*2 + data.luxury*3 + extra;
+  const roll = Math.random();
+  const type = !tag && S.done>=3 ? (roll<.12 ? 'vip' : roll<.3 ? 'rush' : roll<.48 ? 'shayeb' : '') : '';
+  const d = rand(DRINKS.filter(x => x.level <= level() && (type!=='shayeb' || x.items.includes('tea'))));
+  const teas = DRINKS.filter(x => x.level <= level() && x.items.includes('tea'));
+  const drink = S.event?.type==='rain' && type!=='shayeb' && Math.random()<.7 ? rand(teas) : d;
+  const items = [...drink.items]; let name = drink.name;
+  if (level()>=3 && !drink.items.includes('kahi') && Math.random()<.35){ const side = rand(['kahi','kaak']); items.push(side); name += ' و' + NAMES[side]; }
+  const vip = type==='vip';
+  const max = (Math.max(9, 22 - tier()*2) + items.length) * ({vip:.65, rush:.65, shayeb:1.5}[type] || 1) + data.patience*2 + data.luxury*3 + extra;
   const el = document.createElement('div');
   el.className = 'cust' + (vip ? ' vip' : '') + (tag ? ' dlv' : '');
-  el.innerHTML = `${tag ? '' : face()}<div class="name">${vip?'👑 ':tag}${name}</div><div class="need">${items.map(icon).join('')}</div><div class="bar"><i></i></div>`;
+  el.innerHTML = `${tag ? '' : face(type)}<div class="name">${{vip:'👑 VIP<br>', rush:'💼 مستعجل<br>', shayeb:'👴 الشايب<br>'}[type] || tag}${name}</div><div class="need">${items.map(icon).join('')}</div><div class="bar"><i></i></div>`;
   box.replaceChildren(el);
-  return {items, vip, max, left:max, box, el, state:'wait', bar:el.querySelector('.bar i')};
+  return {items, vip, type, rich:drink.rich||1, max, left:max, box, el, state:'wait', bar:el.querySelector('.bar i')};
 }
 function spawn(){
   const open = S.list.slice(0,seats());
@@ -490,6 +638,7 @@ function spawn(){
   if (!free.length) return false;
   const i = rand(free);
   S.list[i] = order($('#customers').children[i], '', 1);
+  S.list[i].seat = i; sfx.door();
   return true;
 }
 function remove(i){
@@ -501,8 +650,9 @@ function dropDelivery(){
   S.dlv = null; S.dwait = 8 + Math.random()*7;
 }
 function pay(c){
-  S.score += c.pts; data.coins += c.coins; S.earned += c.coins; keep(); hud(); beep([784,1047]);
-  $('#msg').textContent = `😊 +${c.coins} دينار`; fly(`+${c.pts}`);
+  flyCoins(c.box);
+  S.score += c.pts; data.coins += c.coins; S.earned += c.coins; keep(); hud(); sfx.coin();
+  say(`😊 ${num('+'+c.coins)} دينار`); fly(num('+'+c.pts));
 }
 function drawTray(){
   $('#tray').innerHTML = [...S.tray].map(icon).join('');
@@ -511,48 +661,108 @@ function drawTray(){
 }
 
 function fail(text){
-  Cafe.shake(); S.hearts--; S.combo = 0; S.streak = 0; setFever(0);
-  const g = $('#game'); g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake'); $('#msg').textContent = text; beep([200,140],'sawtooth',.15); buzz(); hud();
+  Cafe.shake(); S.hearts--; say(text); S.combo = 0; S.streak = 0; setFever(0);
+  const g = $('#game'); g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake'); beep([200,140],'sawtooth',.15); buzz(); hud();
   if (S.hearts <= 0) end();
 }
 
-function serve(){
-  if (!S || !S.tray.size) return;
-  const same = c => c && c.state==='wait' && c.items.length===S.tray.size && c.items.every(x => S.tray.has(x));
-  const found = [...S.list, S.dlv].filter(same).sort((a,b) => a.left-b.left);
-  const c = found[0];
-  if (!c){ S.tray.clear(); drawTray(); return fail('الطلب غلط!'); }
-  const isD = c===S.dlv, w = S.waiters.find(w => !w.c);
-  if (!isD && !w){ $('#msg').textContent = 'الكرسون مشغول، لحظة!'; return beep([250]); }
-  const ratio = c.left/c.max, before = level();
-  S.combo = ratio > .5 ? S.combo+1 : 0;
-  const mult = (1 + Math.min(S.combo,5)*.2) * (c.vip ? 2 : 1) * (isD ? 1.8 + data.dlv*.25 : 1);
-  c.pts = Math.round((c.items.length*5 + ratio*20) * mult * (S.fever>0 ? 2 : 1));
-  c.coins = Math.round((2 + ratio*4) * mult * (1 + data.tip*.25 + data.luxury*.15));
-  S.tray.clear(); drawTray(); S.done++; beep([523,659,784]);
+function deliver(c, byChai){
+  const isD = c===S.dlv, ratio = c.left/c.max, before = level(), ev = S.event?.type;
+  if (!byChai) S.combo = ratio > .5 ? S.combo+1 : 0;
+  const mult = (1 + (byChai ? 0 : Math.min(S.combo,5)*.2)) * (c.vip ? 2 : 1) * c.rich * (isD ? 1.8 + data.dlv*.25 : 1);
+  const bonus = ev==='blackout' ? 2 : ev==='rain' && c.items.includes('tea') ? 1.5 : 1;
+  c.pts = Math.round((c.items.length*5 + ratio*20) * mult * bonus * (S.fever>0 ? 2 : 1));
+  c.coins = Math.round((2 + ratio*4) * mult * (1 + data.tip*.25 + data.luxury*.15) * (c.type==='rush' ? 2 : 1));
+  S.done++;
   if (isD){ Cafe.driver(c.items); pay(c); fly('🛵 دلفري!', 180); dropDelivery(); }
   else {
-    c.state = 'coming'; c.el.classList.add('sent'); w.c = c; w.t = 0;
-    $('#msg').textContent = 'الكرسون بالطريق';
-    fly(c.vip ? 'زبون مهم! ×2' : ratio>.5 ? 'ممتاز!' : 'تمام');
+    c.state = 'queued'; c.el.classList.add('sent');
+    const w = S.waiters.find(w => w.t<0 && w.jobs.length===1);
+    if (w){ w.jobs.push(c); w.t = 0; } else S.queue.push(c);
   }
-  if (S.combo>1) fly(`x${S.combo} Combo`, 360);
-  if (level()>before) $('#msg').textContent = `المستوى ${level()}! طلبات جديدة`;
-  if (S.fever<=0 && ++S.streak>=5){ S.streak = 0; setFever(10); fly('وضع الحماس! 🔥', 540); beep([523,659,784,1047]); }
+  if (!byChai){
+    beep([523,659,784]);
+    if (!isD) fly(c.vip ? 'زبون مهم!' : ratio>.5 ? 'ممتاز!' : 'تمام');
+    if (S.combo>1) fly(num(`x${S.combo} Combo`), 360);
+    if (S.fever<=0 && ++S.streak>=5){ S.streak = 0; setFever(10); fly('وضع الحماس! 🔥', 540); beep([523,659,784,1047]); }
+  }
+  if (level()>before) say(`طلبات جديدة! المستوى ${num(level())}`, 1800);
   hud();
 }
+const waitingOrders = () => [...S.list, S.dlv].filter(c => c && c.state==='wait').sort((a,b) => a.left-b.left);
+function serve(){
+  if (!S || !S.tray.size) return;
+  const c = waitingOrders().find(c => c.items.length===S.tray.size && c.items.every(x => S.tray.has(x)));
+  S.tray.clear(); drawTray();
+  if (!c) return fail('الطلب غلط!');
+  deliver(c, false);
+}
+function undo(){
+  if (!S || !S.tray.size) return;
+  S.tray.delete([...S.tray].pop()); say(''); drawTray(); beep([350],'sine',.06);
+}
+function chaiPick(){
+  let list = waitingOrders();
+  // لا يأخذ الطلب الذي بدأ اللاعب بتجهيزه
+  const mine = S.tray.size && list.find(c => [...S.tray].every(x => c.items.includes(x)));
+  list = list.filter(c => c!==mine && !c.by);
+  const want = data.smart ? data.prio : 0;
+  return (want && list.find(c => (c===S.dlv) === (want===2))) || list[0];
+}
+function chaiUpdate(dt){
+  S.chai.forEach((h,i) => {
+    const bar = $('#chai'+i), on = i<data.chai && data.chaiOn;
+    h.say = Math.max(0, h.say-dt);
+    if (h.c && (!on || h.c.state!=='wait' || (h.c!==S.dlv && !S.list.includes(h.c)) || (h.c.el.classList.contains('dlv') && h.c!==S.dlv))){ h.c.by = false; h.c = null; }
+    if (on && !h.c && h.say<=0){ const c = chaiPick(); if (c){ c.by = true; h.c = c; h.t = 0; } }
+    if (h.c){
+      h.t += dt / (5 / (1 + data.chaiSpeed*.2));
+      if (h.t>=1){ const c = h.c; h.c = null; h.say = 1.2; sfx.pour(); deliver(c, true); if (!S) return; }
+    }
+    bar.hidden = i>=data.chai || (!h.c && h.say<=0);
+    bar.className = 'chaiBar' + (h.say>0 ? ' done' : '');
+    bar.firstElementChild.textContent = h.say>0 ? 'جاهز!' : 'الچايچي';
+    bar.lastElementChild.style.width = (h.c ? h.t*100 : 100) + '%';
+  });
+}
+const EVENTS = {rain:'🌧️ مطر خفيف: الشاي مطلوب ونقاطه أعلى', blackout:'🕯️ انقطعت الكهرباء: النقاط مضاعفة'};
+function setEvent(e){
+  S.event = e; document.body.dataset.event = e ? e.type : '';
+  $('#event').textContent = e ? EVENTS[e.type] : '';
+}
+function eventUpdate(dt){
+  if (S.event){ if ((S.event.left -= dt) <= 0) setEvent(null); return; }
+  if (level()>=3 && (S.ewait -= dt) <= 0){
+    S.ewait = 30 + Math.random()*20;
+    setEvent({type:rand(['rain','blackout']), left:15 + Math.random()*5}); sfx.bell();
+  }
+}
+function petCat(){
+  if (!S || S.paused) return;
+  beep([620,880,700],'triangle',.09);
+  if (S.cat>0) return fly('🤍');
+  S.cat = 20; data.coins += 5; S.earned += 5; keep(); hud(); fly(`💛 ${num('+5')} دينار حظ`);
+}
 function update(dt){
-  S.wait -= dt;
-  if (S.fever>0){ setFever(S.fever-dt); if (S.fever>0) $('#fever').textContent = `🔥 حماس ×2 (${Math.ceil(S.fever)})`; }
+  S.wait -= dt; S.cat -= dt; eventUpdate(dt); chaiUpdate(dt); if (!S) return;
+  if (S.fever>0){ setFever(S.fever-dt); if (S.fever>0) $('#fever').textContent = `🔥 حماس مضاعف · ${Math.ceil(S.fever)} ث`; }
   if (S.wait <= 0 && spawn()) S.wait = Math.max(1.5, 4 - tier()*.5);
   if (!S.dlv && (data.dlv>0 || level()>=2) && (S.dwait -= dt) <= 0){
-    S.dlv = order($('#customers').children[6], '🛵 ', 6); beep([880,660,880]);
+    S.dlv = order($('#customers').children[6], '🛵 ', 6); sfx.bell(); navigator.vibrate?.([80,50,80]);
   }
   S.waiters.forEach(w => {
-    if (!w.c) return;
+    if (!w.jobs.length){
+      if (!S.queue.length) return;
+      w.jobs = S.queue.splice(0, 1+data.carry);
+      w.t = w.jobs.length < 1+data.carry ? -1 : 0;
+    }
     w.t += dt;
-    if (w.c.state==='coming' && w.t >= trip()){ w.c.state = 'eat'; w.c.eat = 4 + Math.random()*2; w.c.el.querySelector('.name').textContent = '☕ بالهنا'; }
-    if (w.t >= trip()*2) w.c = null;
+    if (w.t < 0) return;
+    w.jobs.forEach((c,i) => {
+      if (c.state==='queued') c.state = 'coming';
+      if (c.state==='coming' && w.t >= trip()*(i+1)){ c.state = 'eat'; c.eat = 4 + Math.random()*2; c.el.querySelector('.name').textContent = '☕ بالهنا'; }
+    });
+    if (w.t >= trip()*(w.jobs.length+1)) w.jobs = [];
   });
   const tick = c => {
     c.left -= dt;
@@ -567,9 +777,10 @@ function update(dt){
     else if (c.state==='eat' && (c.eat -= dt) <= 0){ pay(c); remove(i); }
   });
   if (S && S.dlv && tick(S.dlv)){ dropDelivery(); fail('تأخر الدلفري!'); }
-  if (S) $('#staff').textContent = `الكرسون المتاح: ${S.waiters.filter(w => !w.c).length}/${S.waiters.length}`;
+  if (S) $('#staff').textContent = `الكرسون المتاح: ${S.waiters.filter(w => !w.jobs.length).length} من ${S.waiters.length}` + (S.queue.length ? ` · بالانتظار ${S.queue.length}` : '');
 }
 function end(){
+  setEvent(null);
   S.list.forEach(c => { if (c && c.state!=='wait') pay(c); });
   if (S.score > best){ best = S.score; save('sf_best',best); }
   $('#final').textContent = S.score; $('#earned').textContent = S.earned; setFever(0);
@@ -587,20 +798,27 @@ function loop(now){
 Object.keys(NAMES).forEach(id => {
   const b = document.createElement('button');
   b.dataset.id = id; b.innerHTML = icon(id) + NAMES[id];
-  b.onclick = () => { if (S){ S.tray.add(id); drawTray(); beep([700],'sine',.06); } };
+  b.onclick = () => { if (S){ say(''); S.tray.add(id); drawTray(); ['tea','coffee','noomi','milk'].includes(id) ? sfx.pour() : beep([700],'sine',.06); } };
   $('#items').append(b);
 });
 document.querySelectorAll('[data-start]').forEach(b => b.onclick = start);
 $('#serve').onclick = serve;
+$('#undo').onclick = $('#tray').onclick = undo;
+$('#chaiBtn').onclick = () => { data.chaiOn = data.chaiOn ? 0 : 1; keep(); hud(); };
+Cafe.onCat = petCat;
 $('#clear').onclick = () => { if (S){ S.tray.clear(); drawTray(); beep([300]); } };
 $('#pause').onclick = () => pause(true);
 $('#resume').onclick = () => pause(false);
-$('#quit').onclick = () => { S = null; show('home'); };
-$('#mute').onclick = () => { muted = !muted; save('sf_mute', muted?'1':'0'); muteLabel(); beep([600]); };
+$('#quit').onclick = () => { S = null; show('home'); gift(); };
+$('#mute').onclick = $('#mute2').onclick = toggleMute;
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
 document.addEventListener('contextmenu', e => e.preventDefault());
-$('#openShop').onclick = () => { shop(); show('shop'); };
-$('#back').onclick = () => show('home');
+$('#openShop').onclick = () => openShop('home');
+$('#pauseShop').onclick = () => openShop('game');
+$('#back').onclick = closeShop;
+$('#gift').onclick = () => { if (data.daily===today()) return; data.daily = today(); data.coins += 50; keep(); gift(); sfx.coin(); };
+gift();
 $('#gotIt').onclick = () => { data.seen = true; keep(); $('#tutorial').hidden = true; S.paused = false; };
 theme(); Cafe.decor(data); muteLabel(); show('home'); requestAnimationFrame(loop);
 </script>
