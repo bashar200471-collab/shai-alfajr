@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.shaialfajr.game",
+        "sha256_cert_fingerprints": ["4F:D4:80:BC:FE:A9:EC:7A:C3:12:8A:46:12:11:0D:1D:2A:B0:A2:62:9C:B1:C1:61:39:C4:84:C3:53:89:88:E8"]
+      }
+    }]
