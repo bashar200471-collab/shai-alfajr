@@ -1,0 +1,66 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [index.html, sw.js, .github/workflows/build-apk.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Check latest game files
+        run: |
+          test -f index.html && test -f sw.js
+          grep -q 'chaiBtn' index.html || { echo "index.html is older than v3.0"; exit 1; }
+          grep "const CACHE" sw.js
+          git log -1 --format='Commit %h  %ci' -- index.html sw.js
+
+      - name: Install dependencies
+        run: |
+          [ -f package.json ] || npm init -y
+          if grep -q '@capacitor/android' package.json; then
+            npm install
+          else
+            npm install @capacitor/core@8 @capacitor/android@8 @capacitor/cli@8
+          fi
+          npm install --no-save three@0.160.0
+
+      - name: Prepare www (offline)
+        run: |
+          mkdir -p www
+          cp index.html sw.js www/
+          cp node_modules/three/build/three.min.js www/
+          [ -f capacitor.config.json ] || [ -f capacitor.config.ts ] || \
+            echo '{"appId":"com.shaialfajr.game","appName":"شاي الفجر","webDir":"www"}' > capacitor.config.json
+
+      - name: Add or sync Android
+        run: |
+          [ -d android ] || npx cap add android
+          npx cap sync android
+          M=android/app/src/main/AndroidManifest.xml
+          grep -q screenOrientation $M || sed -i 's/<activity/<activity android:screenOrientation="portrait"/' $M
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shai-alfajr-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
